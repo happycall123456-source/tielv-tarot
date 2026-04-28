@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鐵鹿大街指引塔羅</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #080518;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif TC', 'Noto Serif', serif;
+    padding: 20px;
+  }
+  #app {
+    width: 100%;
+    max-width: 480px;
+    background: #100825;
+    border-radius: 20px;
+    padding: 36px 28px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(100, 60, 200, 0.3);
+  }
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle var(--d) var(--e) infinite; pointer-events: none; }
+  @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: var(--o); } }
+  .page { display: none; }
+  .page.on { display: block; }
+  .logo { font-size: 20px; color: #c9a84c; letter-spacing: 3px; margin-bottom: 4px; text-shadow: 0 0 20px rgba(201,168,76,.5); position: relative; z-index: 1; }
+  .sub { font-size: 11px; color: rgba(232,213,163,.45); letter-spacing: 4px; margin-bottom: 28px; position: relative; z-index: 1; }
+  .desc { color: rgba(232,213,163,.75); font-size: 14px; line-height: 2; margin-bottom: 28px; position: relative; z-index: 1; }
+  .note { font-size: 11px; color: rgba(232,213,163,.3); margin-top: 16px; position: relative; z-index: 1; }
+  .orb { width: 108px; height: 108px; border-radius: 50%; border: 2px solid rgba(201,168,76,.5); background: radial-gradient(circle at 36% 36%, #5a3aaa, #110828); font-size: 42px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 24px; animation: bob 3.5s ease-in-out infinite; box-shadow: 0 0 32px rgba(120,70,200,.5); position: relative; z-index: 1; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .gbtn { display: inline-block; background: linear-gradient(135deg, #7b3ff5, #c9a84c); border: none; color: #fff; font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 700; padding: 16px 48px; border-radius: 50px; cursor: pointer; letter-spacing: 2px; box-shadow: 0 0 28px rgba(201,168,76,.55), 0 6px 20px rgba(0,0,0,.5); transition: transform .15s, box-shadow .15s; position: relative; z-index: 2; }
+  .gbtn:hover { transform: translateY(-2px) scale(1.03); }
+  .gbtn:active { transform: scale(.97); }
+  .cat-q { font-size: 13px; color: #c9a84c; letter-spacing: 2px; margin-bottom: 18px; position: relative; z-index: 1; }
+  .cats { display: flex; gap: 14px; justify-content: center; margin-bottom: 32px; position: relative; z-index: 2; }
+  .cbt { background: rgba(45,27,94,.85); border: 2px solid rgba(201,168,76,.35); border-radius: 14px; padding: 16px 16px 14px; color: rgba(232,213,163,.9); font-family: 'Noto Serif TC', serif; font-size: 14px; cursor: pointer; min-width: 88px; transition: all .2s; position: relative; z-index: 2; }
+  .cbt:hover { border-color: #c9a84c; background: rgba(100,60,180,.55); color: #f0d080; transform: translateY(-3px); }
+  .cbt.sel { border-color: #c9a84c; background: rgba(120,70,200,.65); color: #f0d080; box-shadow: 0 0 18px rgba(201,168,76,.4); transform: translateY(-3px); }
+  .cbt .ci { font-size: 26px; display: block; margin-bottom: 7px; }
+  .deck { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0; position: relative; z-index: 2; }
+  .tc { width: 74px; height: 120px; border-radius: 12px; border: 2px solid rgba(201,168,76,.4); cursor: pointer; background: linear-gradient(150deg, #1e1245, #2d1b5e, #1a1040); display: flex; align-items: center; justify-content: center; font-size: 28px; transition: transform .2s, border-color .2s, box-shadow .2s; position: relative; z-index: 2; }
+  .tc:hover { transform: translateY(-12px) scale(1.08); border-color: #c9a84c; box-shadow: 0 14px 32px rgba(201,168,76,.35); }
+  .tc:active { transform: translateY(-6px) scale(1.04); }
+  .hint { color: rgba(232,213,163,.45); font-size: 12px; letter-spacing: 3px; animation: pulse 2s ease-in-out infinite; position: relative; z-index: 1; }
+  @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+  #p-loading { padding: 60px 0; }
+  .spin { font-size: 60px; display: block; margin-bottom: 20px; animation: spin3 .9s ease-in-out infinite; position: relative; z-index: 1; }
+  @keyframes spin3 { 0% { transform: rotateY(0deg) scale(1); } 50% { transform: rotateY(90deg) scale(.75); } 100% { transform: rotateY(180deg) scale(1); } }
+  .lt { font-size: 13px; color: #c9a84c; letter-spacing: 3px; animation: pulse 1s ease-in-out infinite; margin-bottom: 16px; position: relative; z-index: 1; }
+  .ldots { display: flex; gap: 8px; justify-content: center; position: relative; z-index: 1; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #c9a84c; animation: bn 1.2s ease-in-out infinite; }
+  .dot:nth-child(2){animation-delay:.2s} .dot:nth-child(3){animation-delay:.4s}
+  @keyframes bn { 0%,100%{transform:translateY(0);opacity:.3} 50%{transform:translateY(-7px);opacity:1} }
+  .rc { border: 1px solid rgba(201,168,76,.5); border-radius: 18px; padding: 26px 20px; max-width: 300px; margin: 0 auto 16px; background: rgba(28,16,64,.75); position: relative; overflow: hidden; z-index: 1; }
+  .rc-top-line { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #c9a84c, transparent); }
+  .rtn { font-size: 11px; color: #c9a84c; letter-spacing: 2px; margin-bottom: 10px; }
+  .rem { font-size: 52px; margin: 8px 0; display: block; }
+  .rsn { font-size: 22px; color: #f0d080; font-weight: 700; margin-bottom: 8px; }
+  .rbadge { display: inline-block; background: rgba(201,168,76,.13); border: 1px solid rgba(201,168,76,.35); border-radius: 20px; padding: 3px 14px; font-size: 11px; color: #c9a84c; margin-bottom: 12px; }
+  .rdiv { height: 1px; background: linear-gradient(90deg,transparent,rgba(201,168,76,.4),transparent); margin: 12px 0; }
+  .rpr { font-size: 13px; color: rgba(232,213,163,.82); line-height: 2; font-style: italic; }
+  .rtags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .rtag { background: rgba(201,168,76,.11); border: 1px solid rgba(201,168,76,.28); border-radius: 20px; padding: 4px 10px; font-size: 11px; color: #c9a84c; }
+  .abts { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 20px; position: relative; z-index: 2; }
+  .abt { background: rgba(120,70,200,.3); border: 2px solid rgba(201,168,76,.6); color: #f0d080; font-family: 'Noto Serif TC', serif; font-size: 14px; font-weight: 700; padding: 13px 24px; border-radius: 50px; cursor: pointer; letter-spacing: 1px; transition: all .2s; box-shadow: 0 0 12px rgba(201,168,76,.2); }
+  .abt:hover { background: rgba(150,90,230,.45); transform: translateY(-2px); }
+  .abt:active { transform: scale(.96); }
+  @media (max-width: 400px) {
+    #app { padding: 28px 16px 36px; }
+    .gbtn { font-size: 15px; padding: 14px 36px; }
+    .tc { width: 62px; height: 102px; font-size: 24px; }
+    .cats { gap: 10px; }
+    .cbt { min-width: 76px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="page on" id="p-welcome">
+    <div class="logo">鐵鹿大街指引塔羅</div>
+    <div class="sub">TIELV STREET TAROT ORACLE</div>
+    <div class="orb">🔮</div>
+    <p class="desc">在鐵鹿大街，美食與驚喜並存<br>猶豫不決時，讓神秘塔羅牌<br>為你指引今日的 <span style="color:#c9a84c">最佳選擇</span></p>
+    <button class="gbtn" id="btn-start">✨ 開始占卜</button>
+    <p class="note">鐵鹿大街・命運指引・每日一占</p>
+  </div>
+
+  <div class="page" id="p-cat">
+    <div class="logo" style="font-size:17px">幫助猶豫不決的你</div>
+    <div class="sub">WHAT ARE YOU LOOKING FOR?</div>
+    <p class="cat-q">今日想找什麼？（可不選，直接抽牌）</p>
+    <div class="cats">
+      <button class="cbt" id="c-meal"><span class="ci">🍽️</span>餐點</button>
+      <button class="cbt" id="c-drink"><span class="ci">🧋</span>飲料</button>
+      <button class="cbt" id="c-gift"><span class="ci">🎁</span>伴手禮</button>
+    </div>
+    <button class="gbtn" id="btn-draw">🃏 抽牌占卜</button>
+    <p class="note">塔羅自有安排，選不選都會找到方向</p>
+  </div>
+
+  <div class="page" id="p-cards">
+    <div class="logo" style="font-size:16px">命運之牌</div>
+    <div class="sub">DRAW YOUR CARD</div>
+    <p class="desc" style="margin-bottom:8px">靜下心來，感受鐵鹿大街的宇宙指引<br>選擇一張屬於你的牌</p>
+    <div class="deck" id="deck"></div>
+    <p class="hint">✦ 點選一張牌 ✦</p>
+  </div>
+
+  <div class="page" id="p-loading">
+    <span class="spin">🃏</span>
+    <p class="lt">命運正在洗牌中</p>
+    <div class="ldots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+
+  <div class="page" id="p-result">
+    <div class="logo" style="font-size:14px">塔羅指引</div>
+    <div class="sub">YOUR DESTINY IN TIELV</div>
+    <div class="rc">
+      <div class="rc-top-line"></div>
+      <div class="rtn" id="r-tn"></div>
+      <span class="rem" id="r-em"></span>
+      <div class="rsn" id="r-sn"></div>
+      <div class="rbadge" id="r-bd"></div>
+      <div class="rdiv"></div>
+      <div class="rpr" id="r-pr"></div>
+      <div class="rtags" id="r-tg"></div>
+    </div>
+    <p class="note" id="r-lk"></p>
+    <div class="abts">
+      <button class="abt" id="btn-again">🔮 再次占卜</button>
+      <button class="abt" id="btn-redraw">🃏 重新抽牌</button>
+    </div>
+  </div>
+
+</div>
+<script>
+var DATA={餐點:[{t:'命運之輪',e:'🍗',s:'炸雞洋行',p:'命運的轉輪帶你走向酥脆金黃的滋味，今日炸雞洋行的香氣早已在空氣中為你守候。',g:['酥脆誘人','人氣首選','香氣四溢']},{t:'皇帝',e:'🥩',s:'成功牛排',p:'皇帝的餐桌上必有王者之食，今日成功牛排以豐盛肉香宣告你的午後將充滿勝利氣息。',g:['王者氣場','肉食主義','豐盛滿足']},{t:'星星',e:'🍢',s:'沙嗲寶貝',p:'星光引路至南洋風情，沙嗲寶貝的迷人香料如夜空繁星般點亮你今日的味覺宇宙。',g:['南洋風味','香料魔法','異域風情']},{t:'月亮',e:'🥞',s:'小林煎餅',p:'月光柔和如煎餅的溫暖，小林煎餅的每一口都藏著細膩的匠心，是今日你最美的相遇。',g:['匠心製作','溫潤口感','職人工藝']},{t:'女皇',e:'🍞',s:'牧上麵包',p:'女皇以麥香滋養萬物，牧上麵包烤出大地豐收的祝福，今日帶走一份幸運麵包吧。',g:['麥香滋養','烘焙職人','幸運加持']},{t:'節制',e:'🍛',s:'六玖食府',p:'節制之道教你尋找平衡，六玖食府的多元菜色讓你找到今日最完美的身心平衡。',g:['多元選擇','均衡飲食','恰到好處']},{t:'魔術師',e:'🍲',s:'想想咖哩',p:'魔術師將平凡化為神奇，想想咖哩以秘製配方施展魔法，讓你在每一口中感受到驚喜。',g:['秘製配方','香料魔法','暖胃幸運']},{t:'世界',e:'🌶️',s:'泰金饌泰味小館',p:'世界之牌帶你環遊四海，泰金饌的道地泰式風味讓你足不出園便能品嘗異國美食之旅。',g:['道地泰式','異國之旅','香辣過癮']},{t:'太陽',e:'☕',s:'曲肯叔叔',p:'太陽普照萬物，曲肯叔叔的溫暖笑容與餐點如同陽光般驅散你的猶豫，今日充滿能量！',g:['暖心溫度','陽光料理','活力滿點']},{t:'力量',e:'🍱',s:'一騰食堂',p:'力量之牌顯現，一騰食堂給你最紮實的飽足感，以滿滿能量迎接今日下午的挑戰。',g:['紮實飽足','補充能量','穩健前行']},{t:'正義',e:'🪣',s:'小木桶',p:'正義天秤分毫不差，小木桶以公正的份量讓你感受今日的公平饗宴，不多不少剛剛好。',g:['份量剛好','公道美味','口口滿足']},{t:'隱士',e:'🥬',s:'斐得蔬食',p:'隱士於靜謐中尋得智慧，斐得蔬食以純粹的蔬食哲學讓你在午餐時刻找到內心的平靜。',g:['純粹蔬食','環保友善','清爽身心']},{t:'高女祭司',e:'🍖',s:'韓石食堂',p:'高女祭司掌握深邃知識，韓石食堂的韓式料理蘊藏千年飲食智慧，今日你將獲得最深層的滿足。',g:['韓式道地','深邃風味','智慧之食']},{t:'戰車',e:'🍣',s:'遇見和食',p:'戰車勇往直前，遇見和食以精準的日式工藝征服你的味蕾，今日你將無往不利。',g:['日式精緻','匠人精神','征服味蕾']},{t:'命運之輪',e:'☕',s:'尊珈啡',p:'命運之輪讓你與香醇咖啡相遇，尊珈啡的精品豆香在今日為你帶來靈感與專注的能量。',g:['精品咖啡','靈感湧現','專注能量']},{t:'星星',e:'☕',s:'西雅圖極品咖啡',p:'星星閃耀如西雅圖的咖啡傳奇，今日西雅圖極品咖啡為你注入來自太平洋彼岸的活力。',g:['國際風味','咖啡傳奇','活力來源']},{t:'愚者',e:'🥖',s:'SUBWAY',p:'愚者懷抱自由踏上旅程，SUBWAY讓你自由排列今日的完美組合，隨心所欲才是最大的幸運！',g:['自由搭配','隨心所欲','清爽輕食']}],飲料:[{t:'月亮',e:'🍵',s:'青釉茶事',p:'月光流轉如茶香裊裊，青釉茶事以職人之心詮釋每一葉茶的靈魂，今日讓茶香撫慰你的心。',g:['職人茶藝','月光茶香','靈魂撫慰']},{t:'命運之輪',e:'🧋',s:'COCO都可',p:'命運之輪為你選定，COCO都可的繽紛選項今日已由塔羅決定，隨心點一杯吧，這就是命運！',g:['命運之選','繽紛多樣','珍奶加持']}],伴手禮:[{t:'女皇',e:'🍞',s:'牧上麵包',p:'女皇慷慨饋贈，牧上麵包是最溫暖的心意，今日帶一份給重要的人，傳遞大地的豐盛祝福。',g:['暖心伴手','麥香禮物','幸福傳遞']},{t:'月亮',e:'🥞',s:'小林煎餅',p:'月光下最美的禮物，小林煎餅的精緻工藝讓收禮之人感受到你滿滿的心意與細膩情感。',g:['精緻工藝','細膩心意','傳統滋味']},{t:'皇后',e:'🍮',s:'陳允宝泉',p:'皇后的品味無懈可擊，陳允宝泉百年傳承的糕點是最具底蘊的伴手禮，象徵高貴的心意。',g:['百年傳承','台灣糕點','尊貴心意']},{t:'太陽',e:'🧇',s:'天子舒芙蕾',p:'太陽神的榮光化為輕盈舒芙蕾，天子舒芙蕾如陽光般帶給收禮之人最甜蜜燦爛的祝福。',g:['輕盈甜蜜','陽光禮物','驚喜滿點']},{t:'豐盛',e:'🥜',s:'萬益食品',p:'豐盛之象徵，萬益食品的傳統美食承載土地的恩賜，今日帶走一份，將台灣好味道分享給所愛之人。',g:['台灣傳統','土地恩賜','分享幸福']},{t:'星星',e:'👑',s:'國王你好',p:'星星閃耀如王冠，國王你好的獨特風格讓伴手禮不只是禮物，更是一種個性的宣言與驚喜。',g:['個性獨特','王者之選','驚喜宣言']},{t:'力量',e:'🧄',s:'八蒜包',p:'力量藏於細節，八蒜包以濃縮的蒜香展現強大的滋味力量，是最有記憶點的特色伴手禮。',g:['特色鮮明','蒜香力量','記憶點高']},{t:'命運之輪',e:'☀️',s:'太陽堂',p:'命運之輪帶你回到最溫暖的記憶，太陽堂的太陽餅是台中驕傲，每一口都是幸運的味道。',g:['台中之光','太陽滋味','幸運傳承']}]};
+var ALL=DATA['餐點'].concat(DATA['飲料']).concat(DATA['伴手禮']);
+var SYMS=['🌙','⭐','☀️','⚡','🌊','🌸','🦁','🦋','🌿','💫'];
+var LABELS={'餐點':'🍽 餐點','飲料':'🧋 飲料','伴手禮':'🎁 伴手禮'};
+var LUCKY=['今日幸運數字：'+(Math.floor(Math.random()*9)+1),'幸運方位：鐵鹿大街中央','今日宜：出走覓食，不宜：猶豫不決','幸運色：金色・今日鐵鹿相遇'];
+var sel=null;
+(function(){var app=document.getElementById('app');for(var i=0;i<45;i++){var s=document.createElement('div');s.className='star';var sz=1+Math.random()*2;s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+sz+'px;height:'+sz+'px;';s.style.setProperty('--d',(2+Math.random()*3)+'s');s.style.setProperty('--e',(Math.random()*4)+'s');s.style.setProperty('--o',String(.25+Math.random()*.55));app.appendChild(s);}})();
+function show(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++)pages[i].classList.remove('on');document.getElementById(id).classList.add('on');}
+function mkDeck(){var deck=document.getElementById('deck');deck.innerHTML='';var syms=SYMS.slice().sort(function(){return Math.random()-.5}).slice(0,5);for(var i=0;i<syms.length;i++){var btn=document.createElement('button');btn.className='tc';btn.textContent=syms[i];btn.onclick=onPickCard;deck.appendChild(btn);}}
+function onPickCard(){var cards=document.querySelectorAll('.tc');for(var i=0;i<cards.length;i++){cards[i].onclick=null;cards[i].style.opacity='0.3';cards[i].style.cursor='default';}show('p-loading');setTimeout(reveal,2000);}
+function reveal(){var pool=sel?DATA[sel]:ALL;var r=pool[Math.floor(Math.random()*pool.length)];var catKey=sel;if(!catKey){if(DATA['餐點'].indexOf(r)>=0)catKey='餐點';else if(DATA['飲料'].indexOf(r)>=0)catKey='飲料';else catKey='伴手禮';}document.getElementById('r-tn').textContent='✦ '+r.t+' ✦';document.getElementById('r-em').textContent=r.e;document.getElementById('r-sn').textContent=r.s;document.getElementById('r-bd').textContent=LABELS[catKey];document.getElementById('r-pr').textContent=r.p;var html='';for(var i=0;i<r.g.length;i++)html+='<span class="rtag">'+r.g[i]+'</span>';document.getElementById('r-tg').innerHTML=html;document.getElementById('r-lk').textContent=LUCKY[Math.floor(Math.random()*LUCKY.length)];show('p-result');}
+function setCat(cat){if(sel===cat){sel=null;}else{sel=cat;}var ids=['c-meal','c-drink','c-gift'];var cats=['餐點','飲料','伴手禮'];for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).classList.toggle('sel',sel===cats[i]);}}
+function restart(){sel=null;document.getElementById('c-meal').classList.remove('sel');document.getElementById('c-drink').classList.remove('sel');document.getElementById('c-gift').classList.remove('sel');show('p-welcome');}
+document.getElementById('btn-start').onclick=function(){show('p-cat');};
+document.getElementById('c-meal').onclick=function(){setCat('餐點');};
+document.getElementById('c-drink').onclick=function(){setCat('飲料');};
+document.getElementById('c-gift').onclick=function(){setCat('伴手禮');};
+document.getElementById('btn-draw').onclick=function(){mkDeck();show('p-cards');};
+document.getElementById('btn-again').onclick=restart;
+document.getElementById('btn-redraw').onclick=function(){mkDeck();show('p-cards');};
+</script>
+</body>
+</html>
